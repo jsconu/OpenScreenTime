@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +50,7 @@ fun ChildDetailScreen(
     var stats by remember { mutableStateOf(DailyStats(date = todayDateString())) }
     var showLimitDialog by remember { mutableStateOf(false) }
     var editingApp by remember { mutableStateOf<String?>(null) }
+    var showLockConfirm by remember { mutableStateOf(false) }
 
     DisposableEffect(childId) {
         val reg1 = repository.listenChildren(parentUid) { list ->
@@ -73,6 +76,24 @@ fun ChildDetailScreen(
         LazyColumn(modifier = Modifier.fillMaxSize().padding(padding)) {
             item {
                 Column(Modifier.padding(16.dp)) {
+                    Button(
+                        onClick = {
+                            if (currentChild.locked) {
+                                scope.launch { repository.setLocked(parentUid, childId, false) }
+                            } else {
+                                showLockConfirm = true
+                            }
+                        },
+                        colors = if (!currentChild.locked) {
+                            ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                        } else {
+                            ButtonDefaults.buttonColors()
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (currentChild.locked) "Resume screen time" else "End screen time now")
+                    }
+                    Spacer(Modifier.height(16.dp))
                     Text("Today", style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -137,6 +158,21 @@ fun ChildDetailScreen(
                 scope.launch { repository.updateDailyLimit(parentUid, childId, minutes) }
                 showLimitDialog = false
             }
+        )
+    }
+
+    if (showLockConfirm) {
+        AlertDialog(
+            onDismissRequest = { showLockConfirm = false },
+            title = { Text("End screen time now?") },
+            text = { Text("This blocks every app on ${currentChild.name}'s device until you resume it.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch { repository.setLocked(parentUid, childId, true) }
+                    showLockConfirm = false
+                }) { Text("End now") }
+            },
+            dismissButton = { TextButton(onClick = { showLockConfirm = false }) { Text("Cancel") } }
         )
     }
 
