@@ -367,7 +367,7 @@ fun ParentControlsScreen(
                     )
                 }
             }
-            items(child.alwaysAllowedContacts, key = { it }) { number ->
+            items(child.alwaysAllowedContacts.distinct(), key = { "contact:$it" }) { number ->
                 ListItem(
                     headlineContent = { Text(number) },
                     trailingContent = {
@@ -438,7 +438,7 @@ fun ParentControlsScreen(
                     )
                 }
             }
-            items(child.blockedDomains.distinct().sorted(), key = { it }) { domain ->
+            items(child.blockedDomains.distinct().sorted(), key = { "blocked:$it" }) { domain ->
                 ListItem(
                     headlineContent = { Text(domain) },
                     trailingContent = {
@@ -485,7 +485,7 @@ fun ParentControlsScreen(
                     )
                 }
             }
-            items(appUsage, key = { it.packageName }) { app ->
+            items(appUsage, key = { "app:${it.packageName}" }) { app ->
                 ListItem(
                     headlineContent = { Text(app.appName) },
                     supportingContent = {
