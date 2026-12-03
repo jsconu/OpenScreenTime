@@ -1,0 +1,1 @@
+Fixes a crash when a blocked website also shows up in website activity.
