@@ -14,6 +14,14 @@ Android apps for parents and kids combine daily limits, bedtime, deliberate paus
 
 **Built with AI:** AI coding agents contributed to this project's implementation, as the commit history shows. [How I work with AI coding agents](https://github.com/jsconu/Ondatrace-Overview/blob/master/AI_COLLABORATION.md).
 
+## Product design and validation
+
+The project explores a less intrusive alternative to screen-time dashboards: calm status indicators, deliberate pauses, and parental modeling. The design is intentionally separate from claims about improved family outcomes, which require independent validation.
+
+[Design gallery](design/screens.html) · [Android releases](https://github.com/jsconu/OpenScreenTime/releases) · [Automated workflows](.github/workflows) · [Security policy](SECURITY.md)
+
+Independent Android beta feedback is welcome, especially device-specific enforcement behavior, accessibility and setup friction. Please avoid sharing identifiable family information in public issues.
+
 ## Start here
 
 - **Use on one phone:** read [Local and cloud builds](docs/LOCAL_AND_CLOUD.md) and the [Android installation guide](docs/INSTALL_ANDROID.md).
