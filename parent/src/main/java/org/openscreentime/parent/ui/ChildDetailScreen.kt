@@ -516,7 +516,9 @@ private fun LazyListScope.websiteBlockingSection(
             )
         }
     }
-    items(blockedDomains.distinct().sorted(), key = { it }) { domain ->
+    // Keys are namespaced per section: a blocked site still gets looked up (and counted), so the same
+    // domain can appear here and in "Websites looked up today" - a bare-domain key crashed the screen.
+    items(blockedDomains.distinct().sorted(), key = { "blocked:$it" }) { domain ->
         ListItem(
             headlineContent = { Text(domain) },
             trailingContent = {
@@ -558,7 +560,7 @@ private fun LazyListScope.appUsageSection(
             )
         }
     }
-    items(appUsage, key = { it.packageName }) { app ->
+    items(appUsage, key = { "app:${it.packageName}" }) { app ->
         AppUsageRow(
             app = app,
             limitMinutes = appLimits[app.packageName],
@@ -654,7 +656,7 @@ private fun LazyListScope.websiteActivitySection(sites: List<AppCount>) {
             )
         }
     }
-    items(sites.take(25), key = { it.packageName }) { site ->
+    items(sites.distinctBy { it.packageName }.take(25), key = { "site:${it.packageName}" }) { site ->
         ListItem(
             headlineContent = { Text(site.packageName) },
             trailingContent = { Text("${site.count}", style = MaterialTheme.typography.labelLarge) }
