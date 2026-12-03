@@ -12,7 +12,7 @@ Android apps for parents and kids combine daily limits, bedtime, deliberate paus
 
 *These are UI reproductions from the app source, not photographs of a running device. [See the full gallery](#screens).*
 
-**Built with AI:** AI coding agents contributed to this project's implementation, as the commit history shows. [How I work with AI coding agents](https://github.com/jsconu/Ondatrace-Overview/blob/master/AI_COLLABORATION.md).
+**Built with AI:** AI coding agents contributed to this project's implementation, as the commit history shows. [How I work with AI coding agents](https://github.com/jsconu/ondatrace-delivery-agents/blob/main/docs/AI_COLLABORATION.md).
 
 ## Product design and validation
 
