@@ -70,6 +70,17 @@ jobs:
       - name: Build debug APKs and run unit tests
         run: gradle assembleDebug testLocalDebugUnitTest testCloudDebugUnitTest :shared:testDebugUnitTest --stacktrace
 
+      # Debug-signed APKs from every run, so a fix can be installed before the next tagged release.
+      # Debug signing differs from release signing: uninstall a release build before installing these.
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: openscreentime-debug-apks
+          path: |
+            parent/build/outputs/apk/*/debug/*.apk
+            kid/build/outputs/apk/*/debug/*.apk
+          retention-days: 30
+
       # Runs R8 (minification) and resource shrinking on the release variants, so a bad keep rule
       # shows up here rather than on the first signed build. Unsigned - no keystore in CI.
       - name: Minify release builds (R8)
